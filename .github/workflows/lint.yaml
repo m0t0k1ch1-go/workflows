@@ -12,7 +12,7 @@ jobs:
         with:
           cache-key-prefix: lint
       - name: Lint
-        run: |
+        run: |-
           go mod tidy -diff
           go vet ./...
           go tool staticcheck ./...
