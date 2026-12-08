@@ -20,10 +20,14 @@ runs:
           ${{ steps.setup-go.outputs.GOCACHE }}
           ${{ steps.setup-go.outputs.GOMODCACHE }}
           ~/.cache/staticcheck
-        key: go-${{ inputs.cache-key-prefix }}-${{ runner.os }}-${{ runner.arch }}-${{ steps.setup-go.outputs.go-version }}-${{ hashFiles('go.sum') }}
+        key: go-${{ inputs.cache-key-prefix }}-${{ runner.os }}-${{ runner.arch }}-${{ steps.setup-go.outputs.go-version }}-${{ hashFiles('go.sum', '_tools/go.sum') }}
         restore-keys: go-${{ inputs.cache-key-prefix }}-${{ runner.os }}-${{ runner.arch }}-${{ steps.setup-go.outputs.go-version }}-
     - name: Install dependencies
       shell: bash
       run: |-
         go mod download
         go mod verify
+        if [ -f _tools/go.mod ]; then
+          go -C _tools mod download
+          go -C _tools mod verify
+        fi
