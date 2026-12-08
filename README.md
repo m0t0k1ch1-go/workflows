@@ -1,8 +1,8 @@
 # Reusable workflows for m0t0k1ch1-go
 
-m0t0k1ch1-go 配下の Go リポジトリで共有する、再利用可能なワークフロー。
+m0t0k1ch1-go 配下の Go リポジトリで共有する、再利用可能なワークフローと Taskfile。
 
-## 使い方
+## ワークフローの使い方
 
 各リポジトリの `.github/workflows/` に、以下の呼び出し用のワークフローを置く。
 
@@ -35,3 +35,24 @@ jobs:
       id-token: write
     uses: m0t0k1ch1-go/workflows/.github/workflows/test.yaml@main
 ```
+
+## Taskfile の使い方
+
+`taskfile.yaml` は、各リポジトリにコピーせず、[Task](https://taskfile.dev) のリモート Taskfile として読み込んで実行する。Task は 3.51.1 以降を使う。各リポジトリのルートディレクトリで、以下のように実行する。
+
+```
+task -t 'https://github.com/m0t0k1ch1-go/workflows.git//taskfile.yaml?ref=main' <task>
+```
+
+Task は、リモート Taskfile を初めて実行するときと、その内容が変わったときに、実行してよいかを確認する。また、リモート Taskfile のキャッシュを、実行したディレクトリの `.task/` に保存する。確認を省き、キャッシュの保存先を 1 箇所にまとめるには、`~/.taskrc.yml` に以下を記載する。
+
+```yaml
+remote:
+  cache-dir: ~/.task
+  trusted-hosts:
+    - github.com
+```
+
+### `bump-deps`
+
+本体のモジュールと `_tools` モジュールの依存を、最新のバージョンに一括で更新する。
