@@ -4,7 +4,7 @@ m0t0k1ch1-go 配下の Go リポジトリで共有する、再利用可能なワ
 
 ## 使い方
 
-各リポジトリの `.github/workflows/` に、以下の呼び出し用のワークフローを置く。また、`lint.yaml` は staticcheck を `go tool staticcheck` で実行するため、各リポジトリでは `go tool staticcheck` を実行できるようにしておく。
+各リポジトリの `.github/workflows/` に、以下の呼び出し用のワークフローを置く。また、`lint.yaml` は staticcheck を `go tool -modfile=_tools/go.mod staticcheck` で実行するため、各リポジトリでは、ツールの依存を管理する `_tools/go.mod` の `tool` ディレクティブに staticcheck を登録しておく。
 
 ### `lint.yaml`
 
