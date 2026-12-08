@@ -1,8 +1,0 @@
-version: "3"
-tasks:
-  bump-deps:
-    cmds:
-      - go get -u -t ./...
-      - go mod tidy
-      - go -C _tools get -u tool
-      - go -C _tools mod tidy
