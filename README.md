@@ -21,21 +21,6 @@ jobs:
     uses: m0t0k1ch1-go/workflows/.github/workflows/lint.yaml@main
 ```
 
-### `test.yaml`
-
-```yaml
-name: test
-on:
-  push:
-    branches:
-      - "**"
-jobs:
-  test:
-    permissions:
-      id-token: write
-    uses: m0t0k1ch1-go/workflows/.github/workflows/test.yaml@main
-```
-
 ### `vulncheck.yaml`
 
 ```yaml
@@ -51,4 +36,19 @@ on:
 jobs:
   vulncheck:
     uses: m0t0k1ch1-go/workflows/.github/workflows/vulncheck.yaml@main
+```
+
+### `test.yaml`
+
+```yaml
+name: test
+on:
+  push:
+    branches:
+      - "**"
+jobs:
+  test:
+    permissions:
+      id-token: write
+    uses: m0t0k1ch1-go/workflows/.github/workflows/test.yaml@main
 ```
