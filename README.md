@@ -4,7 +4,12 @@ m0t0k1ch1-go 配下の Go リポジトリで共有する、再利用可能なワ
 
 ## 使い方
 
-各リポジトリの `.github/workflows/` に、以下の呼び出し用のワークフローを置く。また、`lint.yaml` は staticcheck を `go tool -modfile=_tools/go.mod staticcheck` で実行するため、各リポジトリでは、ツールの依存を管理する `_tools/go.mod` の `tool` ディレクティブに staticcheck を登録しておく。
+各リポジトリの `.github/workflows/` に、以下の呼び出し用のワークフローを置く。
+
+また、以下のワークフローはツールを `go tool -modfile=_tools/go.mod <ツール>` で実行するため、各リポジトリでは、ツールの依存を管理する `_tools/go.mod` の `tool` ディレクティブに、呼び出すワークフローが使うツールを登録しておく。
+
+- `lint.yaml`：staticcheck
+- `vulncheck.yaml`：govulncheck
 
 ### `lint.yaml`
 
@@ -32,4 +37,21 @@ jobs:
     permissions:
       id-token: write
     uses: m0t0k1ch1-go/workflows/.github/workflows/test.yaml@main
+```
+
+### `vulncheck.yaml`
+
+```yaml
+name: vulncheck
+on:
+  push:
+    branches:
+      - main
+  schedule:
+    - cron: 0 1 * * *
+      timezone: Asia/Tokyo
+  workflow_dispatch:
+jobs:
+  vulncheck:
+    uses: m0t0k1ch1-go/workflows/.github/workflows/vulncheck.yaml@main
 ```
