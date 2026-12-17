@@ -6,10 +6,7 @@ m0t0k1ch1-go 配下の Go リポジトリで共有する、再利用可能なワ
 
 各リポジトリの `.github/workflows/` に、以下の呼び出し用のワークフローを置く。
 
-また、以下のワークフローはツールを `go tool -modfile=_tools/go.mod <ツール>` で実行するため、各リポジトリでは、ツールの依存を管理する `_tools/go.mod` の `tool` ディレクティブに、呼び出すワークフローが使うツールを登録しておく。
-
-- `lint.yaml`：staticcheck
-- `vulncheck.yaml`：govulncheck
+`lint.yaml` は staticcheck を、`vulncheck.yaml` は govulncheck を、`go tool -modfile=_tools/go.mod <ツール名>` の形式で実行する。そのため、これらのワークフローを呼び出すリポジトリでは、ツールの依存を管理する `_tools/go.mod` の `tool` ディレクティブに、呼び出すワークフローが実行するツールを登録しておく。
 
 ### `lint.yaml`
 
